@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Learn How to Fly in 4 Weeks | Formula Student Aero Guide</title>
+    <meta name="description" content="The ultimate aerodynamic guide for Formula Student and FSAE teams. Learn to build high-downforce racecars and master ground effects in 4 weeks.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* PDF Requirement: Color scheme supporting the theme */
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --primary-fire: #ff4500; /* Orange Red */
+            --accent-yellow: #ffcc00; /* Race Flag Yellow */
+            --text-light: #ececec;
+            --text-gray: #a1a1a1;
+            --action-red: #e62e00; /* PDF Requirement: Red Button */
+            --blueprint-blue: #003366; /* New Variable for Book Cover */
+        }
+
+        /* Reset & Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { line-height: 1.6; color: var(--text-light); background-color: var(--bg-dark); scroll-behavior: smooth; }
+
+        /* PDF Requirement: Semantic Header */
+        header { background: rgba(15, 15, 15, 0.95); padding: 1rem 5%; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 2px solid var(--primary-fire); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; color: var(--primary-fire); font-size: 1.4rem; font-style: italic; letter-spacing: 1px; }
+        
+        /* PDF Requirement: Optimized internal anchor links */
+        nav a { text-decoration: none; color: var(--text-light); margin-left: 20px; font-weight: 600; transition: 0.3s; font-size: 0.9rem; text-transform: uppercase; }
+        nav a:hover { color: var(--primary-fire); }
+
+        /* PDF Requirement: Hero Section */
+        .hero { 
+            padding: 140px 5% 80px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            min-height: 90vh;
+            background: linear-gradient(to right, #0f0f0f 30%, rgba(255, 69, 0, 0.1)), url('https://images.unsplash.com/photo-1532906619279-a76ef57f7229?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+        .hero-content { flex: 1; padding-right: 50px; z-index: 2; }
+        
+        /* PDF Requirement: One main H1 */
+        .hero h1 { font-size: 3.8rem; color: var(--white); line-height: 1; margin-bottom: 20px; text-transform: uppercase; font-style: italic; }
+        .hero h1 span { color: var(--primary-fire); -webkit-text-stroke: 1px white; }
+        
+        /* PDF Requirement: Awareness / Problem Statement */
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; color: var(--text-light); border-left: 5px solid var(--accent-yellow); padding-left: 20px; background: rgba(0,0,0,0.5); }
+        
+        /* ---------------------------------------------------------
+           NEW: BLUEPRINT BOOK COVER STYLING
+           --------------------------------------------------------- */
+        .hero-img { flex: 1; display: flex; justify-content: center; perspective: 1000px; z-index: 2; }
+        
+        .book-container {
+            width: 320px; height: 480px;
+            /* Blueprint Background Color */
+            background-color: var(--blueprint-blue);
+            /* Grid Lines Logic */
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+            
+            border-radius: 2px;
+            box-shadow: -20px 20px 50px rgba(0,0,0,0.9), inset 0 0 20px rgba(0,0,0,0.5);
+            transform: rotateY(-20deg) rotateX(5deg);
+            transition: transform 0.5s ease;
+            border: 4px solid white; /* Blueprint border */
+            display: flex; flex-direction: column; justify-content: space-between; padding: 20px; text-align: center;
+            border-left: 15px solid #002244; /* Spine */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* The FS Car Blueprint Image Overlay */
+        .book-bg-image {
+            position: absolute;
+            top: 50px; left: 0; width: 100%; height: 50%;
+            /* Using a technical sketch image */
+            background-image: url('https://images.unsplash.com/photo-1597500353456-115f8e026727?auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            background-position: center;
+            /* Blend mode to make it look like a blueprint (blue tint) */
+            mix-blend-mode: luminosity; 
+            opacity: 0.6;
+            filter: invert(1); /* Invert so lines become white-ish */
+        }
+
+        /* PDF Requirement: Hover effects */
+        .book-container:hover { transform: rotateY(0deg) scale(1.05); }
+        
+        /* Blueprint Typography */
+        .book-title { 
+            font-family: 'Courier New', monospace; /* Tech font */
+            font-size: 2.2rem; 
+            font-weight: 900; 
+            color: white; 
+            text-transform: uppercase; 
+            line-height: 1; 
+            margin-top: 10px; 
+            z-index: 10;
+            border: 2px solid white;
+            padding: 10px;
+        }
+        .book-subtitle { 
+            color: var(--accent-yellow); 
+            font-family: 'Courier New', monospace;
+            font-size: 1rem; 
+            margin-top: 10px; 
+            font-weight: 700; 
+            letter-spacing: 1px; 
+            z-index: 10;
+        }
+        .book-author-cover {
+            margin-top: auto; 
+            font-size: 0.8rem; 
+            color: white; 
+            font-family: 'Courier New', monospace;
+            z-index: 10;
+            text-align: right;
+        }
+
+        /* PDF Requirement: Red Button */
+        .btn { display: inline-block; padding: 15px 40px; border-radius: 2px; text-decoration: none; font-weight: 800; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; border: none; transform: skewX(-10deg); }
+        .btn span { display: inline-block; transform: skewX(10deg); } 
+        
+        .btn-red { background-color: var(--action-red); color: white; border: 2px solid var(--action-red); }
+        .btn-red:hover { background-color: transparent; color: var(--action-red); box-shadow: 0 0 15px var(--action-red); }
+
+        /* Audience Section */
+        .audience { padding: 60px 5%; background: var(--bg-card); border-bottom: 1px solid #333; }
+        .audience h2 { text-align: center; color: var(--text-light); margin-bottom: 40px; font-style: italic; }
+        .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .audience-card { background: var(--bg-dark); padding: 25px; border: 1px solid #333; border-left: 4px solid var(--accent-yellow); }
+        .audience-card h3 { color: var(--white); margin-bottom: 10px; font-size: 1.2rem; }
+        .audience-card p { color: var(--text-gray); font-size: 0.9rem; }
+
+        /* PDF Requirement: Benefits/Interest */
+        .benefits { padding: 80px 5%; background: var(--bg-dark); }
+        .benefits h2 { font-size: 2.5rem; margin-bottom: 50px; color: var(--primary-fire); text-align: center; font-style: italic; text-transform: uppercase; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { padding: 30px; background: var(--bg-card); border-radius: 5px; transition: 0.3s; position: relative; overflow: hidden; }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(to right, var(--primary-fire), var(--accent-yellow)); }
+        .feature-card i { font-size: 2rem; color: var(--accent-yellow); margin-bottom: 20px; }
+        .feature-card h3 { color: var(--text-light); margin-bottom: 10px; }
+
+        /* PDF Requirement: Reviews/Trust - At least 3 */
+        .reviews { padding: 80px 5%; background: #151515; text-align: center; }
+        .reviews h2 { margin-bottom: 50px; color: var(--text-light); }
+        .review-grid { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+        .review-card { background: var(--bg-card); padding: 30px; border-radius: 0px; max-width: 350px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .stars { color: var(--primary-fire); margin-bottom: 15px; font-size: 0.8rem; }
+        .client-name { font-weight: 700; margin-top: 15px; display: block; color: var(--white); font-style: italic; }
+
+        /* PDF Requirement: Author - Credible */
+        .author { padding: 80px 5%; display: flex; align-items: center; justify-content: center; gap: 50px; background: var(--bg-dark); border-top: 1px solid #333; }
+        .author-img { width: 250px; height: 250px; border-radius: 10px; object-fit: cover; filter: grayscale(100%) contrast(120%); transition: 0.5s; border: 2px solid var(--text-gray); }
+        .author-img:hover { filter: grayscale(0%); border-color: var(--primary-fire); }
+        .author-text { max-width: 600px; }
+        .author-text h3 { color: var(--primary-fire); margin-bottom: 10px; font-size: 2rem; font-style: italic; }
+        .socials { margin-top: 15px; }
+        .socials i { font-size: 1.5rem; color: var(--text-gray); margin-right: 15px; cursor: pointer; transition: 0.3s; }
+        .socials i:hover { color: var(--white); }
+
+        /* PDF Requirement: Sales/Checkout */
+        .cta-section { 
+            padding: 100px 5%; 
+            background: linear-gradient(to bottom, #111, #000);
+            text-align: center; 
+            border-top: 5px solid var(--primary-fire);
+        }
+        .price-box { background: var(--bg-card); padding: 50px; display: inline-block; max-width: 600px; border: 1px solid #333; position: relative; }
+        .price { font-size: 4rem; color: var(--white); font-weight: 900; margin: 20px 0; letter-spacing: -2px; }
+        .price span { font-size: 1rem; color: var(--text-gray); font-weight: 400; letter-spacing: 0; }
+        .security { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 25px; font-size: 0.9rem; color: #666; }
+        
+        /* PDF Requirement: Semantic Footer */
+        footer { background: #000; color: #444; text-align: center; padding: 30px 5%; font-size: 0.8rem; }
+
+        /* PDF Requirement: Mobile responsiveness */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; padding-top: 100px; text-align: center; }
+            .hero-content { padding-right: 0; margin-top: 50px; }
+            .hero h1 { font-size: 2.8rem; }
+            .author { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-flag-checkered"></i> AERO/DYNAMICS</div>
+        <nav>
+            <a href="#audience">For Who?</a>
+            <a href="#curriculum">Specs</a>
+            <a href="#buy" style="color: var(--primary-fire);">Get Guide</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>LEARN HOW TO FLY <br><span>IN 4 WEEKS</span></h1>
+                <p>Don't just drive. Fly low. The definitive aerodynamic handbook for Formula Student teams and track engineers aiming for maximum downforce.</p>
+                <br>
+                <a href="#buy" class="btn btn-red"><span>Start Your Build</span></a>
+            </div>
+            
+            <div class="hero-img">
+                <div class="book-container">
+                    <div class="book-bg-image"></div>
+                    
+                    <div class="book-title">LEARN HOW<br>TO FLY<br>IN 4 WEEKS</div>
+                    <div class="book-subtitle">DWG. FSAE-2025 // AERO</div>
+                    <div class="book-author-cover">ENGR: MAX VANCE</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="audience" class="audience">
+            <h2>WHO IS THIS BUILT FOR?</h2>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <h3><i class="fas fa-university"></i> Formula Student Teams</h3>
+                    <p>Stop guessing with CFD. Get practical wing profiles and undertray designs that actually pass scrutineering and stick to the track.</p>
+                </div>
+                <div class="audience-card">
+                    <h3><i class="fas fa-wrench"></i> Garage Tuners</h3>
+                    <p>Building a time-attack weapon? Learn how to fabricate splitters and diffusers that produce real downforce, not just drag.</p>
+                </div>
+                <div class="audience-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Engineering Students</h3>
+                    <p>Bridge the gap between textbook fluid dynamics and real-world application. Essential reading for your suspension & aero thesis.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="curriculum" class="benefits">
+            <h2>Technical Specs</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-wind"></i>
+                    <h3>Ground Effect Mastery</h3>
+                    <p>Optimize your Venturi tunnels. We break down how to seal the floor edges and maximize suction without stalling.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Aero Balance</h3>
+                    <p>Center of Pressure (CoP) vs Center of Gravity (CoG). Learn to tune your aero balance for oversteer/understeer correction.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-contract"></i>
+                    <h3>Rulebook Compliance</h3>
+                    <p>Designed specifically with SAE regulations in mind. Keep your wings legal while pushing the envelope.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews">
+            <h2>Paddock Chatter</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"We dropped 2 seconds off our lap time at Michigan just by following the diffuser guide in Week 3."</p>
+                    <span class="client-name">- Alex T., FSAE Team Lead</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Finally, a guide that speaks 'race car' and not just 'physics professor'. The fabrication tips are gold."</p>
+                    <span class="client-name">- Sarah J., Time Attack Driver</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"The section on cost-effective carbon fiber layup saved our budget this season."</p>
+                    <span class="client-name">- Mike R., Chief Engineer</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="author" class="author">
+            <img src="https://images.unsplash.com/photo-1517530094915-500495b15ade?auto=format&fit=crop&w=400&q=80" alt="Max Vance, Author and Technical Director" class="author-img">
+            <div class="author-text">
+                <h3>Max "Redline" Vance</h3>
+                <p>Max isn't an academic theorist. He's a former <strong>Formula Student Technical Director</strong> who turned his obsession with ground effects into a career consulting for GT3 teams. When he's not in the wind tunnel, he's building his own carbon-fiber parts on YouTube.</p>
+                <div class="socials">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-youtube"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="buy" class="cta-section">
+            <div class="price-box">
+                <h2>Ready to Grip?</h2>
+                <p>Get the PDF Manual + CAD Wing Profiles.</p>
+                <div class="price">$49.99</div>
+                
+                <a href="#" class="btn btn-red" style="width: 100%;"><span>Download Guide</span></a>
+                
+                <div class="security">
+                    <i class="fas fa-lock"></i> 
+                    <span>Encrypted SSL Stripe Checkout</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AeroDynamics Press. "Fly Low, Grip Hard."</p>
+    </footer>
+
+</body>
+</html>
